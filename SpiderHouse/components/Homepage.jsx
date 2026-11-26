@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import Header from "./Header.jsx";
 import "./Homepage.css";
 
 /* Spider House Solutions – homepage
@@ -95,16 +96,7 @@ export default function Homepage() {
   return (
     <div className="sh">
       <div className="wrap">
-        <nav className="nav" aria-label="Main">
-          <a href="#top" className="brand"><Mark /> Spider House</a>
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#process">How we work</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-          <a href="#contact" className="btn line">Get a quote</a>
-        </nav>
-
+        <Header />
         <header className="hero" id="top">
           <div>
             <h1>Websites built to catch the right customers.</h1>
@@ -152,13 +144,14 @@ export default function Homepage() {
         <div className="wrap contact">
           <div>
             <h2>Tell us about your project.</h2>
-            <p className="lead">Share a few details and we’ll reply within one working day with next steps and a rough price.</p>
+            <p className="lead">Share a few details and we’ll reply within three working days with next steps and a rough price.</p>
           </div>
           {sent ? (
-            <div className="ok" role="status">Thanks — your enquiry has been sent. We’ll reply within one working day.</div>
+            <div className="ok" role="status">Thanks — your enquiry has been sent. We’ll reply within three working days.</div>
           ) : (
             <form name="website-enquiry" method="POST" data-netlify="true" onSubmit={submit}>
               <input type="hidden" name="form-name" value="website-enquiry" />
+              <label className="field">Company<input name="company" required autoComplete="organization" /></label>
               <label className="field">Your name<input name="name" required autoComplete="name" /></label>
               <label className="field">Email<input name="email" type="email" required autoComplete="email" /></label>
               <label className="field">What do you need?<textarea name="message" rows="4" required /></label>
