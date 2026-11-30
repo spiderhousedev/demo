@@ -94,6 +94,25 @@ export default function Homepage() {
   };
 
   return (
+    <>
+    <head>
+      <title>Spider House | Home</title>
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        sizes="any"
+        href="/spiderhouse_homeonly.svg"
+        media="(prefers-color-scheme: light)"
+      />
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        sizes="any"
+        href="/spiderhouse_homeonly_light.svg"
+        media="(prefers-color-scheme: dark)"
+      />
+    </head>
+
     <div className="sh">
       <div className="wrap">
         <Header />
@@ -168,5 +187,6 @@ export default function Homepage() {
         </div>
       </footer>
     </div>
+    </>
   );
 }
