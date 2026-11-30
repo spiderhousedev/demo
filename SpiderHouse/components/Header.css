@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+.site-header {
+    background: #161616;
+    border-bottom: 1px solid #ececf1;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.site-header p {
+    max-width: 46ch;
+    font-size: 1.2rem;
+    margin: 24px 0 36px;
+    color: #e9e2d4;
+}
+.parent {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 84px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo nav account";
+    align-items: center;
+    gap: clamp(20px, 4vw, 64px);
+    padding: 0 clamp(20px, 5vw, 80px);
+}
+.div2 { grid-area: logo; }
+.div3 {
+    grid-area: account;
+    display: flex;
+    align-items: center;
+}
+.div5 {
+    grid-area: nav;
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 40px);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #191923;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    text-decoration: none;
+    width:80px;
+}
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #7357ff;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+}
+.brand-period { color: #7357ff; }
+.div5 a, .account-link {
+    color: #565766;
+    font-size: 14px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 160ms ease, background 160ms ease;
+}
+.div5 a:hover, .account-link:hover, .div5 a[aria-current="page"] { color: #7357ff; }
+.div5 .nav-cta {
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: #191923;
+    color: #fff;
+}
+.div5 .nav-cta:hover { background: #7357ff; color: #fff; }
+.nav-cta span { margin-left: 5px; }
+.account-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #333440;
+    text-decoration: none;
+}
+.account-icon:hover, .account-icon:hover .account-link { color: #7357ff; }
+.account-icon .account-link { color: inherit; }
+.account-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+@media (max-width: 760px) {
+    .parent {
+        width: 100%;
+        min-height: 72px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "logo account" "nav nav";
+        gap: 0 12px;
+        padding: 12px clamp(16px, 4vw, 32px);
+    }
+    .div5 { flex-wrap: wrap; justify-content: flex-start; gap: 12px 18px; padding-top: 12px; }
+    .div5 a { font-size: 13px; }
+    .div5 .nav-cta { padding: 8px 12px; }
+    .brand { font-size: 17px; }
+    .account-link { display: none; }
+}
+-->
+
+
+.site-header {
+    background: #161616;
+    border-bottom: 1px solid #ececf1;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.parent {
+    width: 100%;
+    min-height: 84px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo nav account";
+    align-items: center;
+    gap: clamp(20px, 4vw, 64px);
+    padding: 0 clamp(20px, 5vw, 80px);
+}
+.div2 { grid-area: logo; }
+.div3 {
+    grid-area: account;
+    display: flex;
+    align-items: center;
+}
+.div5 {
+    grid-area: nav;
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 40px);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #191923;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    text-decoration: none;
+}
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #7357ff;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+}
+.brand-period { color: #7357ff; }
+.div5 a, .account-link {
+    color: #565766;
+    font-size: 14px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 160ms ease, background 160ms ease;
+}
+.div5 a:hover, .account-link:hover, .div5 a[aria-current="page"] { color: #7357ff; }
+.div5 .nav-cta {
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: #191923;
+    color: #fff;
+}
+.div5 .nav-cta:hover { background: #7357ff; color: #fff; }
+.nav-cta span { margin-left: 5px; }
+.account-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #333440;
+    text-decoration: none;
+}
+.account-icon:hover, .account-icon:hover .account-link { color: #7357ff; }
+.account-icon .account-link { color: inherit; }
+.account-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+@media (max-width: 760px) {
+    .parent {
+        width: 100%;
+        min-height: 72px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "logo account" "nav nav";
+        gap: 0 12px;
+        padding: 12px clamp(16px, 4vw, 32px);
+    }
+    .div5 { flex-wrap: wrap; justify-content: flex-start; gap: 12px 18px; padding-top: 12px; }
+    .div5 a { font-size: 13px; }
+    .div5 .nav-cta { padding: 8px 12px; }
+    .brand { font-size: 17px; }
+    .account-link { display: none; }
+}
+-->
