@@ -93,6 +93,14 @@ export default function Homepage() {
     }
   };
 
+  const setEmailSubject = (e) => {
+    const form = e.currentTarget;
+    const company = form.querySelector("#company").value.trim();
+    form.querySelector("#email-subject").value = company
+      ? `Quote - ${company}`
+      : "New website enquiry";
+  };
+
   return (
     <>
     <head>
@@ -174,9 +182,11 @@ export default function Homepage() {
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
+              onSubmit={setEmailSubject}
             >
               <input type="hidden" name="form-name" value="website-enquiry" />
-              <label className="field">Company<input name="company" required autoComplete="organization" /></label>
+              <input type="hidden" name="subject" id="email-subject" />
+              <label className="field">Company<input name="company" id="company" required autoComplete="organization" /></label>
               <label className="field">Your name<input name="name" required autoComplete="name" /></label>
               <label className="field">Email<input name="email" type="email" required autoComplete="email" /></label>
               <label className="field">What do you need?<textarea name="message" rows="4" required /></label>
