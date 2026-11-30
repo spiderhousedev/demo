@@ -1,4 +1,4 @@
-import './header.css';
+import './Header.css';
 
 const headerStyles = `
 .site-header { background: #161616; border-bottom-color: #34312c; }
