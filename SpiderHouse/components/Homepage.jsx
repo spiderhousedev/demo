@@ -77,7 +77,11 @@ export default function Homepage() {
 
   const submit = async (e) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const company = formData.get("company")?.trim();
+    formData.set("subject", company ? `Quote - ${company}` : "New website enquiry");
+    formData.set("message", `Company: ${company}\n\n${formData.get("message")}`);
 
     try {
       const response = await fetch("/", {
@@ -91,14 +95,6 @@ export default function Homepage() {
     } catch (error) {
       alert("Sorry, there was a problem sending your enquiry. Please try again.");
     }
-  };
-
-  const setEmailSubject = (e) => {
-    const form = e.currentTarget;
-    const company = form.querySelector("#company").value.trim();
-    form.querySelector("#email-subject").value = company
-      ? `Quote - ${company}`
-      : "New website enquiry";
   };
 
   return (
@@ -182,7 +178,7 @@ export default function Homepage() {
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
-              onSubmit={setEmailSubject}
+              onSubmit={submit}
             >
               <input type="hidden" name="form-name" value="website-enquiry" />
               <input type="hidden" name="subject" id="email-subject" />
