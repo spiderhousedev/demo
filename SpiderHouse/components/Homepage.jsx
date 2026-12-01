@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Header from "./Header.jsx";
+import LoginPage from "./Login.jsx";
 import "./Homepage.css";
 
 /* Spider House Solutions – homepage
@@ -74,6 +75,27 @@ const steps = [
 
 export default function Homepage() {
   const [sent, setSent] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+
+  const handleHeaderClick = (e) => {
+    const item = e.target.closest("a, button, [role='button']");
+    if (!item) return;
+
+    const href = item.getAttribute("href") || "";
+    const label = [
+      item.textContent,
+      item.getAttribute("aria-label"),
+      item.getAttribute("title"),
+      href,
+    ].filter(Boolean).join(" ").toLowerCase();
+    const isAccount = /\baccount\b/.test(label) || /(^|[/?#])account([/?#]|$)/.test(href.toLowerCase());
+
+    setShowLogin(isAccount);
+    if (isAccount) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -114,9 +136,11 @@ export default function Homepage() {
     </head>
 
     <div className="sh">
-      <div className="wrap">
-        <Header />
-        <header className="hero" id="top">
+      <div className="wrap" style={showLogin ? { padding: 0 } : undefined}>
+        <div onClickCapture={handleHeaderClick}>
+          <Header />
+        </div>
+        {showLogin ? <LoginPage /> : <header className="hero" id="top">
           <div>
             <h1>Websites built to catch the right customers.</h1>
             <p>Spider House Solutions designs and builds websites for small businesses. Fixed prices, plain language, and a site you’re proud to send people to.</p>
@@ -126,9 +150,10 @@ export default function Homepage() {
             </div>
           </div>
           <Web />
-        </header>
+        </header>}
       </div>
 
+      {!showLogin && <>
       <section className="section" id="services">
         <div className="wrap">
           <h2>Everything your website needs under one roof.</h2>
@@ -179,6 +204,7 @@ export default function Homepage() {
           )}
         </div>
       </section>
+      </>}
 
       <footer>
         <div className="wrap">
