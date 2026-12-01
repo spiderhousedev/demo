@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Header from "./Header.jsx";
+import LoginPage from "./Login.jsx";
 import "./Homepage.css";
 
 /* Spider House Solutions – homepage
@@ -60,20 +61,41 @@ function Web() {
 
 const services = [
   ["Business websites", "A clear, fast site that tells people who you are, what you do and how to get in touch."],
-  ["Online shops", "Product pages, secure checkout and stock tools your team can manage without a developer."],
-  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your search rankings."],
-  ["Care plans", "Hosting, updates, backups and small edits each month, so your site never goes stale."],
+  ["Online Tools", "Rotas, online booking, forms, calculators, and other tools to make your business run smoothly."],
+  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your original plan."],
+  ["Care plans + Hosting", "Hosting, updates, backups and small edits each month, so your site never goes stale."],
 ];
 
 const steps = [
   ["Talk", "A free call to learn about your business and your customers."],
-  ["Plan", "We agree pages, features, timeline and a fixed price."],
+  ["Plan", "We agree pages, features, timeline and budget."],
   ["Build", "You see a working version early and give feedback as we go."],
   ["Launch", "We go live, check everything, and stay on hand afterwards."],
 ];
 
 export default function Homepage() {
   const [sent, setSent] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+
+  const handleHeaderClick = (e) => {
+    const item = e.target.closest("a, button, [role='button']");
+    if (!item) return;
+
+    const href = item.getAttribute("href") || "";
+    const label = [
+      item.textContent,
+      item.getAttribute("aria-label"),
+      item.getAttribute("title"),
+      href,
+    ].filter(Boolean).join(" ").toLowerCase();
+    const isAccount = /\baccount\b/.test(label) || /(^|[/?#])account([/?#]|$)/.test(href.toLowerCase());
+
+    setShowLogin(isAccount);
+    if (isAccount) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -118,11 +140,13 @@ export default function Homepage() {
     </head>
 
     <div className="sh">
-      <div className="wrap">
-        <Header />
-        <header className="hero" id="top">
+      <div className="wrap" style={showLogin ? { padding: 0 } : undefined}>
+        <div onClickCapture={handleHeaderClick}>
+          <Header />
+        </div>
+        {showLogin ? <LoginPage /> : <header className="hero" id="top">
           <div>
-            <h1>Websites built to catch the right customers.</h1>
+            <h1>Getting you on the Web.</h1>
             <p>Spider House Solutions designs and builds websites for small businesses. Fixed prices, plain language, and a site you’re proud to send people to.</p>
             <div className="row">
               <a href="#contact" className="btn solid">Start your project</a>
@@ -130,9 +154,10 @@ export default function Homepage() {
             </div>
           </div>
           <Web />
-        </header>
+        </header>}
       </div>
 
+      {!showLogin && <>
       <section className="section" id="services">
         <div className="wrap">
           <h2>Everything your website needs under one roof.</h2>
@@ -192,6 +217,7 @@ export default function Homepage() {
           )}
         </div>
       </section>
+      </>}
 
       <footer>
         <div className="wrap">
