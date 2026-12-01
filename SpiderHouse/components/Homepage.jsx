@@ -61,14 +61,14 @@ function Web() {
 
 const services = [
   ["Business websites", "A clear, fast site that tells people who you are, what you do and how to get in touch."],
-  ["Online shops", "Product pages, secure checkout and stock tools your team can manage without a developer."],
-  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your search rankings."],
-  ["Care plans", "Hosting, updates, backups and small edits each month, so your site never goes stale."],
+  ["Online Tools", "Rotas, online booking, forms, calculators, and other tools to make your business run smoothly."],
+  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your original plan."],
+  ["Care plans + Hosting", "Hosting, updates, backups and small edits each month, so your site never goes stale."],
 ];
 
 const steps = [
   ["Talk", "A free call to learn about your business and your customers."],
-  ["Plan", "We agree pages, features, timeline and a fixed price."],
+  ["Plan", "We agree pages, features, timeline and budget."],
   ["Build", "You see a working version early and give feedback as we go."],
   ["Launch", "We go live, check everything, and stay on hand afterwards."],
 ];
@@ -142,7 +142,7 @@ export default function Homepage() {
         </div>
         {showLogin ? <LoginPage /> : <header className="hero" id="top">
           <div>
-            <h1>Websites built to catch the right customers.</h1>
+            <h1>Getting you on the Web.</h1>
             <p>Spider House Solutions designs and builds websites for small businesses. Fixed prices, plain language, and a site you’re proud to send people to.</p>
             <div className="row">
               <a href="#contact" className="btn solid">Start your project</a>
