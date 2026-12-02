@@ -60,10 +60,10 @@ function Web() {
 }
 
 const services = [
-  ["Business websites", "A clear, fast site that tells people who you are, what you do and how to get in touch."],
-  ["Online Tools", "Rotas, online booking, forms, calculators, and other tools to make your business run smoothly."],
-  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your original plan."],
-  ["Care plans + Hosting", "Hosting, updates, backups and small edits each month, so your site never goes stale."],
+  ["Business websites", "A clear, fast site that tells people who you are, what you do and how to get in touch.", "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80"],
+  ["Online Tools", "Rotas, online booking, forms, calculators, and other tools to make your business run smoothly.", "https://images.unsplash.com/photo-1559028006-448665bd7c7f?auto=format&fit=crop&w=1200&q=80"],
+  ["Redesigns", "Keep what works, fix what doesn’t. We rebuild slow or dated sites without losing your original plan.", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"],
+  ["Care plans + Hosting", "Hosting, updates, backups and small edits each month, so your site never goes stale.", "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80"],
 ];
 
 const steps = [
@@ -76,6 +76,7 @@ const steps = [
 export default function Homepage() {
   const [sent, setSent] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [selectedService, setSelectedService] = useState(0);
 
   const handleHeaderClick = (e) => {
     const item = e.target.closest("a, button, [role='button']");
@@ -158,13 +159,32 @@ export default function Homepage() {
         <div className="wrap">
           <h2>Everything your website needs under one roof.</h2>
           <p className="lead">One small team from first sketch to launch day, and beyond.</p>
-          <div className="services">
-            {services.map(([t, d]) => (
-              <div className="svc" key={t}>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </div>
-            ))}
+          <div className="services" role="radiogroup" aria-label="Website services">
+							{services.map(([t, d, image], i) => {
+                const isSelected = selectedService === i;
+                return (
+								<div className={`svc${isSelected ? " selected" : ""}`} key={t}>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    aria-expanded={isSelected}
+                    aria-controls={`service-details-${i}`}
+                    className="service-toggle"
+                    onClick={() => setSelectedService(i)}
+                    style={{ background: "none", border: 0, color: "inherit", cursor: "pointer", font: "inherit", padding: 0, textAlign: "left", width: "100%" }}
+                  >
+									<h3>{t}</h3>
+                  </button>
+                  {isSelected && (
+                    <div id={`service-details-${i}`} className="service-details">
+                      <img src={image} alt={`${t} service`} loading="lazy" style={{ width: "100%", height: "190px", objectFit: "cover", borderRadius: "8px", margin: "12px 0" }} />
+                      <p>{d}</p>
+                    </div>
+                  )}
+								</div>
+								);
+							})}
           </div>
         </div>
       </section>
